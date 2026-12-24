@@ -1,3 +1,5 @@
+http2 on;
+
 server {
 	server_name uiogaming.no;
 
@@ -6,12 +8,15 @@ server {
 
 	location / {
 		proxy_set_header Host $host;
+		proxy_set_header X-Forwarded-Proto $scheme;
 		proxy_pass http://127.0.0.1:9000;
 		proxy_redirect off;
 	}
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic reuseport; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/uiogaming.no-0001/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/uiogaming.no-0001/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -28,6 +33,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/www.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/www.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -42,12 +49,14 @@ server {
 	
 	location / {
 		proxy_set_header Host $host;
-		proxy_pass http://127.0.0.1:9001;
+		proxy_pass http://127.0.0.1:81;
 		proxy_redirect off;
 	}
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/dev.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/dev.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -68,6 +77,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/admin.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/admin.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -89,6 +100,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/umami.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/umami.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -109,6 +122,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/admin.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/admin.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -129,6 +144,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/name100.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/name100.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -150,6 +167,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/infoskjerm.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/infoskjerm.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -177,6 +196,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/ha.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/ha.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -197,6 +218,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/kuma.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/kuma.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -226,6 +249,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/admin.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/admin.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -245,6 +270,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/vedtekter.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/vedtekter.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -264,6 +291,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/statutes.uiogaming.no-0001/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/statutes.uiogaming.no-0001/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -280,6 +309,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/rules.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/rules.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -296,6 +327,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/laws.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/laws.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -313,6 +346,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/innmelding.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/innmelding.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -329,6 +364,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/join.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/join.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -345,6 +382,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/klage.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/klage.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -361,6 +400,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/admin.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/admin.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -377,6 +418,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/discord.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/discord.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -393,6 +436,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/innmelding.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/innmelding.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -409,6 +454,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/discord.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/discord.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -417,7 +464,7 @@ server {
 
 server {
     server_name twitch.uiogaming.no;
-
+    
     # Global config
     include global/global.conf;
 
@@ -425,6 +472,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/twitch.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/twitch.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -441,6 +490,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/youtube.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/youtube.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -457,6 +508,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/discord.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/discord.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -473,6 +526,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/tiktok.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/tiktok.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -492,6 +547,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/refusjon.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/refusjon.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -513,6 +570,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/mustaboard.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/mustaboard.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -530,6 +589,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/lov.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/lov.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -549,6 +610,8 @@ server {
 
 
     listen 443 ssl; # managed by Certbot
+    listen 443 quic; # HTTP/3
+    add_header Alt-Svc 'h3=":443"; ma=86400' always; # advertise HTTP/3
     ssl_certificate /etc/letsencrypt/live/liveleak.uiogaming.no/fullchain.pem; # managed by Certbot
     ssl_certificate_key /etc/letsencrypt/live/liveleak.uiogaming.no/privkey.pem; # managed by Certbot
     include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
@@ -726,17 +789,6 @@ server {
 }
 
 server {
-    if ($host = mc.uiogaming.no) {
-        return 301 https://$host$request_uri;
-    } # managed by Certbot
-
-
-    server_name mc.uiogaming.no;
-    listen 80;
-    return 404; # managed by Certbot
-}
-
-server {
     if ($host = mustaboard.uiogaming.no) {
         return 301 https://$host$request_uri;
     } # managed by Certbot
@@ -902,3 +954,4 @@ server {
     listen 80;
     return 404; # managed by Certbot
 }
+
